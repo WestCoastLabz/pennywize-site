@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pennywize – AI Coin Identifier</title>
+  <meta name="description" content="Identify any coin instantly with AI. Get grade, value, mint mark, and historical context in seconds." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:       #0A0A0A;
+      --bg2:      #111111;
+      --card:     #141414;
+      --card2:    #1A1A1A;
+      --border:   #2A2A2A;
+      --accent:   #C8FF00;
+      --accent2:  #AADD00;
+      --white:    #FFFFFF;
+      --gray:     #888888;
+      --gray2:    #555555;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--white);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* ── Nav ─────────────────────────────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 5%;
+      height: 64px;
+      background: rgba(10,10,10,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--white);
+      letter-spacing: -0.5px;
+    }
+
+    .nav-logo span { color: var(--accent); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--gray);
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--white); }
+
+    .nav-cta {
+      background: var(--accent);
+      color: #000 !important;
+      font-weight: 700 !important;
+      padding: 0.45rem 1.1rem;
+      border-radius: 8px;
+      transition: background 0.2s !important;
+    }
+
+    .nav-cta:hover { background: var(--accent2) !important; }
+
+    /* ── Hero ─────────────────────────────────────────────────────────── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: center;
+      gap: 4rem;
+      padding: 100px 8% 60px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      width: 700px; height: 700px;
+      background: radial-gradient(circle, rgba(200,255,0,0.08) 0%, transparent 70%);
+      top: 50%; left: 40%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+
+    .hero-text {
+      flex: 1;
+      max-width: 560px;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(200,255,0,0.1);
+      border: 1px solid rgba(200,255,0,0.25);
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 0.35rem 1rem;
+      border-radius: 100px;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 5vw, 4.5rem);
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: -2px;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero h1 em {
+      font-style: normal;
+      color: var(--accent);
+    }
+
+    .hero-sub {
+      font-size: clamp(1rem, 1.5vw, 1.15rem);
+      color: var(--gray);
+      max-width: 460px;
+      margin-bottom: 2.5rem;
+      line-height: 1.7;
+    }
+
+    .hero-ctas {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--accent);
+      color: #000;
+      font-weight: 800;
+      font-size: 1rem;
+      padding: 0.85rem 2rem;
+      border-radius: 14px;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .btn-primary:hover { background: var(--accent2); transform: translateY(-2px); }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--card);
+      color: var(--white);
+      font-weight: 600;
+      font-size: 1rem;
+      padding: 0.85rem 2rem;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .btn-secondary:hover { background: var(--card2); transform: translateY(-2px); }
+
+    /* Phone mockup */
+    .phone-wrap {
+      position: relative;
+      width: min(280px, 70vw);
+    }
+
+    .phone {
+      width: 100%;
+      background: linear-gradient(160deg, #2A2A2A 0%, #111 60%);
+      border-radius: 48px;
+      border: 2px solid #3C3C3C;
+      padding: 14px;
+      box-shadow: 0 60px 120px rgba(0,0,0,0.8), 0 0 0 1px #0C0C0C inset;
+      position: relative;
+    }
+
+    .phone-screen {
+      background: #0A0A0A;
+      border-radius: 38px;
+      overflow: hidden;
+      aspect-ratio: 9/19.5;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .phone-di {
+      width: 90px; height: 26px;
+      background: #000;
+      border-radius: 13px;
+      margin: 10px auto 0;
+      position: relative;
+      z-index: 2;
+    }
+
+    .phone-content {
+      flex: 1;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .phone-header {
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--white);
+    }
+
+    .phone-header span {
+      font-size: 8px;
+      font-weight: 500;
+      color: var(--gray);
+      display: block;
+      margin-top: 1px;
+    }
+
+    .phone-viewfinder {
+      flex: 1;
+      background: #0C0C0C;
+      border-radius: 18px;
+      border: 1px solid #1A1A1A;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .coin-preview {
+      width: 80px; height: 80px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #EDD060, #C8A038 60%, #8A5820);
+      box-shadow: 0 0 30px rgba(200,160,56,0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 36px;
+      color: rgba(0,0,0,0.3);
+      font-weight: 900;
+    }
+
+    .scan-ring {
+      position: absolute;
+      width: 110px; height: 110px;
+      border-radius: 50%;
+      border: 2px dashed rgba(200,255,0,0.5);
+    }
+
+    .phone-btn {
+      background: var(--accent);
+      border-radius: 10px;
+      padding: 8px;
+      text-align: center;
+      font-size: 9px;
+      font-weight: 800;
+      color: #000;
+    }
+
+    .phone-nav {
+      display: flex;
+      justify-content: space-around;
+      padding: 8px 0 4px;
+      border-top: 1px solid var(--border);
+    }
+
+    .phone-nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      font-size: 7px;
+      color: var(--gray2);
+    }
+
+    .phone-nav-item.active { color: var(--accent); }
+
+    .phone-nav-dot {
+      width: 16px; height: 16px;
+      border-radius: 4px;
+      background: currentColor;
+      opacity: 0.4;
+    }
+
+    .phone-nav-item.active .phone-nav-dot { opacity: 1; }
+
+    /* Result badge below phone */
+    .scan-badge {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 16px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+      margin-top: 16px;
+      width: 100%;
+    }
+
+    .badge-dot {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+      box-shadow: 0 0 8px var(--accent);
+    }
+
+    .badge-label { font-size: 10px; color: var(--gray); margin-bottom: 2px; }
+    .badge-value { font-size: 13px; font-weight: 800; color: var(--white); }
+    .badge-sub   { font-size: 10px; color: var(--accent); margin-top: 1px; }
+
+    /* ── Section shared ───────────────────────────────────────────────── */
+    section { padding: 80px 5%; }
+
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+    }
+
+    .section-title {
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      font-weight: 800;
+      letter-spacing: -1px;
+      line-height: 1.15;
+      margin-bottom: 1rem;
+    }
+
+    .section-sub {
+      font-size: 1.05rem;
+      color: var(--gray);
+      max-width: 540px;
+      line-height: 1.7;
+    }
+
+    .centered { text-align: center; margin-left: auto; margin-right: auto; }
+    .centered .section-sub { margin-left: auto; margin-right: auto; }
+
+    /* ── Features grid ────────────────────────────────────────────────── */
+    #features { background: var(--bg2); }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+      max-width: 1100px;
+      margin: 3rem auto 0;
+    }
+
+    .feature-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 1.75rem;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .feature-card:hover {
+      border-color: rgba(200,255,0,0.3);
+      transform: translateY(-4px);
+    }
+
+    .feature-icon {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    .feature-card h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .feature-card p {
+      font-size: 0.9rem;
+      color: var(--gray);
+      line-height: 1.65;
+    }
+
+    /* ── How it works ─────────────────────────────────────────────────── */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 2rem;
+      margin-top: 3rem;
+      position: relative;
+    }
+
+    .step {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 1rem;
+    }
+
+    .step-num {
+      width: 56px; height: 56px;
+      border-radius: 50%;
+      background: rgba(200,255,0,0.1);
+      border: 2px solid rgba(200,255,0,0.3);
+      color: var(--accent);
+      font-size: 1.4rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .step h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    .step p {
+      font-size: 0.9rem;
+      color: var(--gray);
+      line-height: 1.65;
+    }
+
+    /* ── Pricing ──────────────────────────────────────────────────────── */
+    #pricing { background: var(--bg2); }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      max-width: 720px;
+      margin: 3rem auto 0;
+    }
+
+    .pricing-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 2rem;
+      position: relative;
+    }
+
+    .pricing-card.featured {
+      border-color: var(--accent);
+      background: linear-gradient(160deg, #1A2A00 0%, #0D1A00 100%);
+    }
+
+    .pricing-badge {
+      position: absolute;
+      top: -14px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--accent);
+      color: #000;
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 0.3rem 1rem;
+      border-radius: 100px;
+      white-space: nowrap;
+    }
+
+    .pricing-plan {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--gray);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 0.75rem;
+    }
+
+    .pricing-price {
+      font-size: 2.8rem;
+      font-weight: 900;
+      letter-spacing: -1px;
+      line-height: 1;
+      margin-bottom: 0.25rem;
+    }
+
+    .pricing-card.featured .pricing-price { color: var(--accent); }
+
+    .pricing-per {
+      font-size: 0.85rem;
+      color: var(--gray);
+      margin-bottom: 1.5rem;
+    }
+
+    .pricing-features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .pricing-features li {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.9rem;
+      color: var(--gray);
+    }
+
+    .pricing-features li::before {
+      content: '✓';
+      color: var(--accent);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .pricing-btn {
+      display: block;
+      text-align: center;
+      padding: 0.85rem;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      transition: all 0.2s;
+    }
+
+    .pricing-card.featured .pricing-btn {
+      background: var(--accent);
+      color: #000;
+    }
+
+    .pricing-card.featured .pricing-btn:hover { background: var(--accent2); }
+
+    .pricing-card:not(.featured) .pricing-btn {
+      background: var(--card2);
+      color: var(--white);
+      border: 1px solid var(--border);
+    }
+
+    .pricing-card:not(.featured) .pricing-btn:hover { background: #222; }
+
+    /* ── Privacy strip ────────────────────────────────────────────────── */
+    .privacy-strip {
+      background: var(--card);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 48px 5%;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      justify-content: center;
+    }
+
+    .privacy-pill {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: var(--card2);
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      padding: 0.5rem 1.1rem;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--gray);
+    }
+
+    .privacy-pill span { font-size: 1rem; }
+
+    /* ── FAQ ──────────────────────────────────────────────────────────── */
+    .faq-list {
+      max-width: 700px;
+      margin: 3rem auto 0;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .faq-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .faq-q {
+      width: 100%;
+      background: none;
+      border: none;
+      color: var(--white);
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 600;
+      text-align: left;
+      padding: 1.25rem 1.5rem;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      transition: color 0.2s;
+    }
+
+    .faq-q:hover { color: var(--accent); }
+
+    .faq-arrow {
+      font-size: 1.2rem;
+      color: var(--gray);
+      transition: transform 0.25s;
+      flex-shrink: 0;
+    }
+
+    .faq-item.open .faq-arrow { transform: rotate(180deg); }
+
+    .faq-a {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease, padding 0.3s;
+      font-size: 0.92rem;
+      color: var(--gray);
+      line-height: 1.7;
+      padding: 0 1.5rem;
+    }
+
+    .faq-item.open .faq-a {
+      max-height: 300px;
+      padding: 0 1.5rem 1.25rem;
+    }
+
+    /* ── Footer CTA ───────────────────────────────────────────────────── */
+    .footer-cta {
+      text-align: center;
+      padding: 80px 5%;
+      background: var(--bg2);
+      border-top: 1px solid var(--border);
+    }
+
+    .footer-cta h2 {
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 900;
+      letter-spacing: -1px;
+      margin-bottom: 1rem;
+    }
+
+    .footer-cta p {
+      color: var(--gray);
+      font-size: 1.05rem;
+      margin-bottom: 2.5rem;
+    }
+
+    /* ── Footer ───────────────────────────────────────────────────────── */
+    footer {
+      background: var(--bg);
+      border-top: 1px solid var(--border);
+      padding: 2rem 5%;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .footer-logo {
+      font-size: 1rem;
+      font-weight: 800;
+    }
+
+    .footer-logo span { color: var(--accent); }
+
+    .footer-links {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      font-size: 0.85rem;
+      color: var(--gray);
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover { color: var(--white); }
+
+    .footer-copy {
+      font-size: 0.8rem;
+      color: var(--gray2);
+      width: 100%;
+      text-align: center;
+      margin-top: 0.5rem;
+    }
+
+    /* ── Responsive ───────────────────────────────────────────────────── */
+    @media (max-width: 900px) {
+      .hero {
+        flex-direction: column;
+        text-align: center;
+        padding-top: 100px;
+        gap: 2.5rem;
+      }
+      .hero-text { max-width: 100%; }
+      .hero-sub  { max-width: 100%; }
+      .hero h1   { letter-spacing: -1px; }
+      .hero-ctas { justify-content: center; }
+    }
+    @media (max-width: 700px) {
+      .nav-links { display: none; }
+      .features-grid { grid-template-columns: 1fr; }
+      footer { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── Nav ──────────────────────────────────────────────────────────────── -->
+<nav>
+  <div class="nav-logo">Penny<span>wize</span></div>
+  <ul class="nav-links">
+    <li><a href="#features">Features</a></li>
+    <li><a href="#how-it-works">How It Works</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="#download" class="nav-cta">Download</a></li>
+  </ul>
+</nav>
+
+<!-- ── Hero ─────────────────────────────────────────────────────────────── -->
+<section class="hero" id="home">
+  <div class="hero-text">
+    <h1>Your Coin Expert<br /><em>in Your Pocket</em></h1>
+    <p class="hero-sub">Identify any coin instantly. Get the grade, estimated value, mint mark, and full historical context — in seconds.</p>
+    <div class="hero-ctas">
+      <a href="#download" class="btn-primary">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+        Download on App Store
+      </a>
+      <a href="#features" class="btn-secondary">See Features</a>
+    </div>
+  </div>
+
+  <!-- Phone mockup -->
+  <div class="phone-wrap">
+    <div class="phone">
+      <div class="phone-screen">
+        <div class="phone-di"></div>
+        <div class="phone-content">
+          <div class="phone-header">
+            Pennywize
+          </div>
+          <div class="phone-viewfinder">
+            <div class="scan-ring"></div>
+            <div class="coin-preview">¢</div>
+          </div>
+          <div class="phone-btn">📷 Take Photo</div>
+          <div class="phone-nav">
+            <div class="phone-nav-item active">
+              <div class="phone-nav-dot"></div>
+              Scan
+            </div>
+            <div class="phone-nav-item">
+              <div class="phone-nav-dot"></div>
+              Collection
+            </div>
+            <div class="phone-nav-item">
+              <div class="phone-nav-dot"></div>
+              History
+            </div>
+            <div class="phone-nav-item">
+              <div class="phone-nav-dot"></div>
+              Settings
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="scan-badge">
+      <div class="badge-dot"></div>
+      <div>
+        <div class="badge-label">Latest Scan Result</div>
+        <div class="badge-value">1964 Lincoln Memorial Cent</div>
+        <div class="badge-sub">MS-60 · Est. $0.85 · Philadelphia Mint</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Features ──────────────────────────────────────────────────────────── -->
+<section id="features">
+  <div class="centered">
+    <div class="section-label">Features</div>
+    <h2 class="section-title">Everything a Coin Collector Needs</h2>
+    <p class="section-sub">From casual finds to serious numismatics — Pennywize covers it all.</p>
+  </div>
+  <div class="features-grid">
+    <div class="feature-card">
+      <span class="feature-icon">🔍</span>
+      <h3>AI Coin Identification</h3>
+      <p>Photograph any coin and receive a full identification in seconds. Works with pennies, nickels, dimes, quarters, half dollars, silver dollars, and more.</p>
+    </div>
+    <div class="feature-card">
+      <span class="feature-icon">📊</span>
+      <h3>Professional Grading</h3>
+      <p>Get Sheldon scale grades from Poor to MS-70 with a visual grade bar and detailed condition description — the same system used by professional graders.</p>
+    </div>
+    <div class="feature-card">
+      <span class="feature-icon">💰</span>
+      <h3>Estimated Market Value</h3>
+      <p>See current estimated market values for every coin you scan so you always know what your collection is worth.</p>
+    </div>
+    <div class="feature-card">
+      <span class="feature-icon">🪙</span>
+      <h3>Collection Manager</h3>
+      <p>Save your coins, sort and filter by grade or value, and track your total collection worth — all stored privately on your device.</p>
+    </div>
+    <div class="feature-card">
+      <span class="feature-icon">📜</span>
+      <h3>Scan History</h3>
+      <p>Every scan is automatically saved and grouped by date so you never lose track of a coin you've identified.</p>
+    </div>
+    <div class="feature-card">
+      <span class="feature-icon">🎨</span>
+      <h3>Custom App Icons</h3>
+      <p>Choose from 12 unique icon styles to personalize your home screen. An exclusive perk for Premium subscribers.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── How It Works ──────────────────────────────────────────────────────── -->
+<section id="how-it-works">
+  <div class="centered">
+    <div class="section-label">How It Works</div>
+    <h2 class="section-title">Three Simple Steps</h2>
+    <p class="section-sub">No expertise needed. Just point, tap, and learn.</p>
+  </div>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <h3>Point Your Camera</h3>
+      <p>Open the app, point your camera at any coin, and position it inside the guide ring. Or upload a photo from your library.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <h3>Tap Identify</h3>
+      <p>Pennywize's AI analyzes the coin's details — date, mint mark, condition, and design — in just a few seconds.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <h3>Get Full Results</h3>
+      <p>Receive a complete report including grade, estimated value, mint mark, metal composition, and rich historical context.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── Pricing ───────────────────────────────────────────────────────────── -->
+<section id="pricing">
+  <div class="centered">
+    <div class="section-label">Pricing</div>
+    <h2 class="section-title">Simple, Transparent Plans</h2>
+    <p class="section-sub">Start free. Upgrade when you're ready.</p>
+  </div>
+  <div class="pricing-grid">
+    <div class="pricing-card">
+      <div class="pricing-plan">Free Trial</div>
+      <div class="pricing-price">$0</div>
+      <div class="pricing-per">3-day free trial included</div>
+      <ul class="pricing-features">
+        <li>AI coin identification</li>
+        <li>Grade & estimated value</li>
+        <li>Scan history</li>
+        <li>Collection manager</li>
+      </ul>
+      <a href="#download" class="pricing-btn">Start Free Trial</a>
+    </div>
+    <div class="pricing-card featured">
+      <div class="pricing-badge">Best Value</div>
+      <div class="pricing-plan">Premium Yearly</div>
+      <div class="pricing-price">$19.99</div>
+      <div class="pricing-per">per year · just $1.67/month</div>
+      <ul class="pricing-features">
+        <li>Unlimited scans</li>
+        <li>All Free features</li>
+        <li>12 custom app icons</li>
+        <li>Priority AI processing</li>
+        <li>Save 53% vs monthly</li>
+      </ul>
+      <a href="#download" class="pricing-btn">Get Premium</a>
+    </div>
+    <div class="pricing-card">
+      <div class="pricing-plan">Premium Monthly</div>
+      <div class="pricing-price">$2.99</div>
+      <div class="pricing-per">per month · cancel anytime</div>
+      <ul class="pricing-features">
+        <li>Unlimited scans</li>
+        <li>All Free features</li>
+        <li>12 custom app icons</li>
+        <li>Priority AI processing</li>
+      </ul>
+      <a href="#download" class="pricing-btn">Get Premium</a>
+    </div>
+  </div>
+</section>
+
+<!-- ── Privacy strip ─────────────────────────────────────────────────────── -->
+<div class="privacy-strip">
+  <div class="privacy-pill"><span>🔒</span> No account required</div>
+  <div class="privacy-pill"><span>📵</span> No ads, ever</div>
+  <div class="privacy-pill"><span>📱</span> Data stays on your device</div>
+  <div class="privacy-pill"><span>🚫</span> No tracking or analytics</div>
+  <div class="privacy-pill"><span>🛡️</span> Camera used only when scanning</div>
+</div>
+
+<!-- ── FAQ ───────────────────────────────────────────────────────────────── -->
+<section id="faq">
+  <div class="centered">
+    <div class="section-label">FAQ</div>
+    <h2 class="section-title">Common Questions</h2>
+  </div>
+  <div class="faq-list">
+    <div class="faq-item">
+      <button class="faq-q">What coins can Pennywize identify? <span class="faq-arrow">▾</span></button>
+      <div class="faq-a">Pennywize can identify a wide range of worldwide coins including US pennies, nickels, dimes, quarters, half dollars, silver dollars, international coins, and many rare or collectible coins. Performance is best with clear, well-lit photos.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">How accurate is the AI identification? <span class="faq-arrow">▾</span></button>
+      <div class="faq-a">Pennywize uses advanced AI vision to analyze coins. For best results, photograph coins on a flat dark surface with good lighting and minimal shadows. Results include grade, value, and historical details.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">Is my data private? <span class="faq-arrow">▾</span></button>
+      <div class="faq-a">Absolutely. No account is required. Your scan history and collection are stored locally on your device and never shared. The only data that leaves your device is the coin image, sent securely to our AI for analysis.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">How does the free trial work? <span class="faq-arrow">▾</span></button>
+      <div class="faq-a">You get a 3-day free trial of Pennywize Premium when you first download the app. After the trial, you can choose a yearly ($19.99/yr) or monthly ($2.99/mo) subscription to continue scanning.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">Can I cancel my subscription? <span class="faq-arrow">▾</span></button>
+      <div class="faq-a">Yes, you can cancel anytime through your iPhone's App Store subscription settings. You'll retain Premium access until the end of your current billing period.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">How do I contact support? <span class="faq-arrow">▾</span></button>
+      <div class="faq-a">Email us anytime at <a href="mailto:support@westcoastlabz.com" style="color:var(--accent)">support@westcoastlabz.com</a> and we'll get back to you as soon as possible.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Footer CTA ────────────────────────────────────────────────────────── -->
+<div class="footer-cta" id="download">
+  <h2>Start Identifying Coins Today</h2>
+  <p>Download Pennywize free and get your 3-day Premium trial.</p>
+  <a href="#" class="btn-primary" style="margin: 0 auto; width: fit-content;">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+    Download on the App Store
+  </a>
+</div>
+
+<!-- ── Footer ────────────────────────────────────────────────────────────── -->
+<footer>
+  <div class="footer-logo">Penny<span>wize</span></div>
+  <div class="footer-links">
+    <a href="mailto:support@westcoastlabz.com">Support</a>
+    <a href="privacy.html">Privacy Policy</a>
+    <a href="#faq">FAQ</a>
+  </div>
+  <div class="footer-copy">© 2026 WestCoastLabz. All rights reserved.</div>
+</footer>
+
+<script>
+  // FAQ accordion
+  document.querySelectorAll('.faq-q').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const item = btn.parentElement;
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    });
+  });
+</script>
+
+</body>
+</html>
