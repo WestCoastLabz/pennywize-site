@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy – Pennywize</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:     #F5F0E8;
+      --bg2:    #EDE8DF;
+      --card:   #FFFFFF;
+      --border: #E8E2D9;
+      --accent: #00704A;
+      --white:  #1E3932;
+      --gray:   #6B6B6B;
+      --gray2:  #9B9B9B;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--white);
+      line-height: 1.7;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 5%;
+      height: 64px;
+      background: rgba(245,240,232,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo { font-size: 1.2rem; font-weight: 800; color: var(--white); }
+    .nav-logo span { color: var(--accent); }
+    .nav-back { font-size: 0.9rem; color: var(--gray); transition: color 0.2s; }
+    .nav-back:hover { color: var(--white); text-decoration: none; }
+
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 100px 5% 80px;
+    }
+
+    .page-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 900;
+      letter-spacing: -1px;
+      margin-bottom: 0.5rem;
+    }
+
+    .updated {
+      font-size: 0.85rem;
+      color: var(--gray2);
+      margin-bottom: 2.5rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .intro {
+      font-size: 1.05rem;
+      color: var(--gray);
+      margin-bottom: 2.5rem;
+      line-height: 1.8;
+    }
+
+    .policy-section {
+      margin-bottom: 2.5rem;
+    }
+
+    h2 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 0.75rem;
+    }
+
+    p {
+      font-size: 0.95rem;
+      color: var(--gray);
+      line-height: 1.8;
+    }
+
+    strong { color: var(--white); font-weight: 600; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem 5%;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .footer-logo { font-size: 1rem; font-weight: 800; }
+    .footer-logo span { color: var(--accent); }
+    .footer-copy { font-size: 0.8rem; color: var(--gray2); width: 100%; text-align: center; margin-top: 0.5rem; }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Penny<span>wize</span></div>
+  <a href="index.html" class="nav-back">← Back to Home</a>
+</nav>
+
+<main>
+  <div class="page-label">Legal</div>
+  <h1>Privacy Policy</h1>
+  <p class="updated">Last updated: May 15, 2026</p>
+
+  <p class="intro">
+    Pennywize ("we", "our", or "the app") is committed to protecting your privacy. This policy explains what information is handled when you use the Pennywize app.
+  </p>
+
+  <div class="policy-section">
+    <h2>1. Information We Collect</h2>
+    <p>
+      Pennywize does not collect, store, or share any personal information about you.<br /><br />
+      The app stores the following data <strong>locally on your device only</strong>:<br />
+      &nbsp;&nbsp;• Coin scan history (coin details and images)<br />
+      &nbsp;&nbsp;• Your saved coin collection<br />
+      &nbsp;&nbsp;• A flag indicating whether you have completed onboarding<br /><br />
+      This data never leaves your device and is not accessible to us.
+    </p>
+  </div>
+
+  <div class="policy-section">
+    <h2>2. Camera and Photo Library</h2>
+    <p>
+      Pennywize requests access to your camera and photo library solely to allow you to capture or select images of coins for identification. We do not record video, store camera feeds, or access your photos for any other purpose.
+    </p>
+  </div>
+
+  <div class="policy-section">
+    <h2>3. Third-Party AI Processing</h2>
+    <p>
+      When you scan a coin, the image is sent to <strong>Anthropic's API</strong> for AI-powered identification. No user account, name, or personal identifier is attached to this request — only the image itself is transmitted.<br /><br />
+      Anthropic may process this data in accordance with their own privacy policy, available at: <a href="https://www.anthropic.com/privacy" target="_blank">anthropic.com/privacy</a>
+    </p>
+  </div>
+
+  <div class="policy-section">
+    <h2>4. No Analytics or Tracking</h2>
+    <p>
+      Pennywize does not include any analytics, crash reporting, advertising SDKs, or tracking technologies. We do not track your behavior inside or outside the app.
+    </p>
+  </div>
+
+  <div class="policy-section">
+    <h2>5. No Account Required</h2>
+    <p>
+      Pennywize does not require you to create an account. No email address, name, or any other personal detail is collected at any point.
+    </p>
+  </div>
+
+  <div class="policy-section">
+    <h2>6. Data Retention &amp; Deletion</h2>
+    <p>
+      All data (scan history and collection) is stored locally on your device. You can delete it at any time by clearing the app's data in your device settings, or by uninstalling the app.
+    </p>
+  </div>
+
+  <div class="policy-section">
+    <h2>7. Children's Privacy</h2>
+    <p>
+      Pennywize does not knowingly collect any information from children under the age of 13. The app does not require any personal information to function.
+    </p>
+  </div>
+
+  <div class="policy-section">
+    <h2>8. Changes to This Policy</h2>
+    <p>
+      If we update this privacy policy, the updated version will be made available within the app. Continued use of the app after changes constitutes acceptance of the new policy.
+    </p>
+  </div>
+
+  <div class="policy-section">
+    <h2>9. Contact</h2>
+    <p>
+      If you have any questions about this privacy policy, please contact us at: <a href="mailto:support@westcoastlabz.com">support@westcoastlabz.com</a>
+    </p>
+  </div>
+</main>
+
+<footer>
+  <div class="footer-logo">Penny<span>wize</span></div>
+  <div class="footer-copy">© 2026 WestCoastLabz. All rights reserved.</div>
+</footer>
+
+</body>
+</html>
